@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode default */
+body {
+  @apply bg-dark-bg text-white min-h-screen;
+  margin: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-border rounded-full;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-dark-card/80 backdrop-blur-lg border border-dark-border;
+}
+
+/* Progress bar animation */
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-progress {
+  animation: progress 0.5s ease-out;
+}
+
+/* Option button states */
+.option-default {
+  @apply bg-dark-card border-dark-border hover:border-accent-primary/50 transition-all;
+}
+
+.option-selected {
+  @apply bg-accent-primary/20 border-accent-primary;
+}
+
+.option-correct {
+  @apply bg-accent-success/20 border-accent-success;
+}
+
+.option-wrong {
+  @apply bg-accent-error/20 border-accent-error;
+}
